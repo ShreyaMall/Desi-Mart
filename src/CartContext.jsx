@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import { useNotification } from "./NotificationContext";
 
 // Global cart context banaya — poori app mein accessible hoga
 const CartContext = createContext();
@@ -9,6 +10,9 @@ export function CartProvider({ children }) {
 
   // isCartOpen — cart drawer khula hai ya band
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Notification context se addNotification function lo
+  const { addNotification } = useNotification();
 
   // addToCart — product cart mein add karo
   // qty default 1 hai
@@ -27,6 +31,13 @@ export function CartProvider({ children }) {
       // Nahi hai toh naya product add karo
       return [...prev, { ...product, qty }];
     });
+
+    // Notification trigger karo
+    addNotification({
+      title: "Added to Cart 🛒",
+      message: `${product.name} cart mein add ho gaya!`,
+    });
+
     // Product add hote hi cart drawer kholo
     setIsCartOpen(true);
   };
@@ -63,7 +74,6 @@ export function CartProvider({ children }) {
   );
 
   // getCartQty — kisi specific product ki cart qty nikalo
-  // Product cards is function se apni qty sync karenge
   const getCartQty = (name) => {
     const item = cartItems.find((i) => i.name === name);
     return item ? item.qty : 0;
@@ -81,7 +91,7 @@ export function CartProvider({ children }) {
         isCartOpen,
         openCart,
         closeCart,
-        getCartQty, // naya — product cards use karenge
+        getCartQty,
       }}
     >
       {children}
