@@ -1,0 +1,102 @@
+.wd-section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 32px 60px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.wd-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.wd-bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 0.4s ease;
+}
+
+.wd-card:hover .wd-bg-img {
+  transform: scale(1.04);
+}
+
+.wd-content {
+  position: relative;
+  z-index: 1;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.wd-badge {
+  display: inline-block;
+  background: #3a7d1e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  width: fit-content;
+}
+
+.wd-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1f2e1a;
+  line-height: 1.3;
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.wd-subtitle {
+  color: #3a7d1e;
+  font-weight: 700;
+}
+
+.wd-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2e1a;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  padding: 0;
+  transition: gap 0.2s;
+}
+
+.wd-btn:hover {
+  gap: 14px;
+}
+
+.wd-btn-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #3a7d1e;
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+}

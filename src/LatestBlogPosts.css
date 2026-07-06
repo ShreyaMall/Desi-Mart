@@ -1,0 +1,145 @@
+/* ===== Latest Blog Post Insights ===== */
+.blog-section {
+    padding: 40px 60px 60px;
+    background: #fff;
+}
+
+.blog-title {
+    font-size: 28px;
+    font-weight: 800;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #1f2e1a;
+    margin-bottom: 24px;
+}
+
+.blog-box {
+    background: #f0f0f0;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.blog-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    padding: 0 0 24px;
+    transition: box-shadow 0.2s;
+}
+
+.blog-card:hover {
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.blog-image-wrap {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.blog-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover .blog-image-wrap img {
+    transform: scale(1.05);
+}
+
+.blog-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 20px 0;
+}
+
+.blog-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #888;
+}
+
+.blog-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #1f2e1a;
+    line-height: 1.4;
+    padding: 14px 20px 0;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+}
+
+.blog-card:hover .blog-card-title {
+    color: #5a9c2f;
+}
+
+.blog-read-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    color: #1f2e1a;
+}
+
+.blog-read-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #eaf2e2;
+    color: #5a9c2f;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+}
+
+.blog-read-btn:hover .blog-read-icon {
+    background: #5a9c2f;
+    color: #fff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    .blog-section {
+        padding: 30px 24px;
+    }
+
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .blog-section {
+        padding: 24px 16px;
+    }
+
+    .blog-box {
+        padding: 16px;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-title {
+        font-size: 22px;
+    }
+}

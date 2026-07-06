@@ -1,0 +1,277 @@
+.fg-section {
+  padding: 32px 60px;
+  background: #fff;
+}
+
+/* Header */
+.fg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.fg-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1f2e1a;
+  letter-spacing: 0.2px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.fg-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.fg-arrow {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.fg-arrow:hover {
+  border-color: #5a9c2f;
+  color: #5a9c2f;
+}
+
+/* Viewport */
+.fg-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.fg-track {
+  display: flex;
+  gap: 24px;
+  will-change: transform;
+}
+
+/* Card */
+.fg-card {
+  flex: 0 0 calc((100% - 5 * 24px) / 6);
+  min-width: calc((100% - 5 * 24px) / 6);
+  min-height: 360px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: 20px 18px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.2s;
+}
+
+.fg-card:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* Discount badge */
+.fg-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #f5a623;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 7px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+  z-index: 1;
+}
+
+/* Image wrap */
+.fg-img-wrap {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.fg-img-wrap img {
+  max-height: 180px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Green hover bar */
+.fg-hover-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #5a9c2f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px 0;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fg-card:hover .fg-hover-bar {
+  opacity: 1;
+  transform: translateY(0%);
+}
+
+.fg-hover-bar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: transform 0.2s;
+}
+
+.fg-hover-bar button:hover {
+  transform: scale(1.2);
+}
+
+/* Name */
+.fg-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2e1a;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Size */
+.fg-size {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+/* Price row */
+.fg-price-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fg-price {
+  font-size: 20px;
+  font-weight: 800;
+  color: #e53935;
+}
+
+.fg-original {
+  font-size: 13px;
+  color: #aaa;
+  text-decoration: line-through;
+}
+
+/* Actions */
+.fg-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ── Qty Box ── */
+.fg-qty {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 4px 8px;
+  gap: 8px;
+  height: 38px;
+}
+
+.fg-qty-number {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  min-width: 16px;
+  text-align: center;
+}
+
+.fg-qty-arrows-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  height: 26px;
+}
+
+.fg-qty-btn {
+  width: 22px;
+  height: 26px;
+  background: #fff;
+  border: none;
+  border-left: 1px solid #ddd;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  transition: color 0.2s, background 0.2s;
+}
+
+.fg-qty-btn:first-child {
+  border-left: none;
+}
+
+.fg-qty-btn:hover {
+  color: #5a9c2f;
+  background: #f0f7eb;
+}
+
+/* Add button */
+.fg-add-btn {
+  flex: 1;
+  background: #fff;
+  border: 1.5px solid #5a9c2f;
+  color: #5a9c2f;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.2s, color 0.2s;
+  height: 38px;
+}
+
+.fg-add-btn:hover {
+  background: #5a9c2f;
+  color: #fff;
+}
+
+.fg-add-btn.added {
+  background: #5a9c2f;
+  color: #fff;
+  border-color: #5a9c2f;
+}
