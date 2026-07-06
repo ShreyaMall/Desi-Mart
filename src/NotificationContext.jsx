@@ -3,31 +3,20 @@ import { createContext, useContext, useState } from "react";
 const NotificationContext = createContext();
 
 export function NotificationProvider({ children }) {
-  const [notifications, setNotifications] = useState([
-    {
-      id: 1,
-      title: "Order Placed!",
-      message: "Your order has been placed successfully.",
-      time: "2 min ago",
-      read: false,
-    },
-    {
-      id: 2,
-      title: "Special Offer!",
-      message: "Get 30% off on all grocery items today.",
-      time: "1 hour ago",
-      read: false,
-    },
-    {
-      id: 3,
-      title: "Delivery Update",
-      message: "Your order is out for delivery.",
-      time: "3 hours ago",
-      read: true,
-    },
-  ]);
+  // Khali array — refresh pe sab reset ho jaayega
+  const [notifications, setNotifications] = useState([]);
 
-  const unreadCount = notifications.filter((n) => !n.read).length;
+  const addNotification = (notification) => {
+    setNotifications((prev) => [
+      {
+        id: Date.now() + Math.random(),
+        read: false,
+        time: "Just now",
+        ...notification,
+      },
+      ...prev,
+    ]);
+  };
 
   const markAsRead = (id) => {
     setNotifications((prev) =>
@@ -43,9 +32,18 @@ export function NotificationProvider({ children }) {
     setNotifications((prev) => prev.filter((n) => n.id !== id));
   };
 
+  const unreadCount = notifications.filter((n) => !n.read).length;
+
   return (
     <NotificationContext.Provider
-      value={{ notifications, unreadCount, markAsRead, markAllAsRead, removeNotification }}
+      value={{
+        notifications,
+        addNotification,
+        markAsRead,
+        markAllAsRead,
+        removeNotification,
+        unreadCount,
+      }}
     >
       {children}
     </NotificationContext.Provider>
