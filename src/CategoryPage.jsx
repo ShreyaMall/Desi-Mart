@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
 import Header from "./Header";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { categoryProductsData, categoryDisplayNames } from "./CategoryProductsData";
 import { useCart } from "./CartContext";
 import { useWishlist } from "./WishlistContext";
@@ -8,7 +8,6 @@ import { useToast } from "./ToastContext";
 import "./CategoryPage.css";
 
 const allCategoryList = Object.keys(categoryDisplayNames);
-const brandList = ["Frito Lay", "Nespresso", "Oreo", "Quaker", "Welch's"];
 
 export default function CategoryPage() {
   const { categoryName } = useParams();
@@ -21,14 +20,19 @@ export default function CategoryPage() {
   const [quantities, setQuantities] = useState({});
   const [addedItems, setAddedItems] = useState({});
   const [minPrice, setMinPrice] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(150);
+  const [maxPrice, setMaxPrice] = useState(500);
   const [appliedMin, setAppliedMin] = useState(0);
-  const [appliedMax, setAppliedMax] = useState(150);
+  const [appliedMax, setAppliedMax] = useState(500);
   const [checkedCategories, setCheckedCategories] = useState([categoryName]);
   const [checkedStatus, setCheckedStatus] = useState([]);
   const [checkedBrands, setCheckedBrands] = useState([]);
 
-  const displayName = categoryDisplayNames[categoryName] || "Category";
+  // Sync category checked list when category URL parameter changes
+  useEffect(() => {
+    setCheckedCategories([categoryName]);
+  }, [categoryName]);
+
+  const displayName = categoryDisplayNames[categoryName] || categoryName;
   const activeCategories = checkedCategories.length > 0 ? checkedCategories : [categoryName];
 
   const rawProducts = useMemo(() => {
@@ -39,11 +43,40 @@ export default function CategoryPage() {
     return pool;
   }, [activeCategories]);
 
+  // Dynamically compute brands that exist in the active category products
+  const brandList = useMemo(() => {
+    const brands = new Set();
+    const activeCats = checkedCategories.length > 0 ? checkedCategories : [categoryName];
+    activeCats.forEach((cat) => {
+      const items = categoryProductsData[cat] || [];
+      items.forEach(p => {
+        if (p.brand) brands.add(p.brand);
+      });
+    });
+    return Array.from(brands);
+  }, [checkedCategories, categoryName]);
+
   const filteredProducts = useMemo(() => {
-    return rawProducts.filter(
-      (p) => p.price >= appliedMin && p.price <= appliedMax
-    );
-  }, [rawProducts, appliedMin, appliedMax]);
+    return rawProducts.filter((p) => {
+      // Price filter
+      if (p.price < appliedMin || p.price > appliedMax) return false;
+
+      // Brand filter
+      if (checkedBrands.length > 0 && !checkedBrands.includes(p.brand)) return false;
+
+      // Status filter
+      if (checkedStatus.length > 0) {
+        const matchesStatus = checkedStatus.every((status) => {
+          if (status === "In Stock") return p.status !== "Out of Stock";
+          if (status === "On Sale") return !!p.discount || p.price < p.oldPrice;
+          return true;
+        });
+        if (!matchesStatus) return false;
+      }
+
+      return true;
+    });
+  }, [rawProducts, appliedMin, appliedMax, checkedBrands, checkedStatus]);
 
   const getQty = (id) => quantities[id] || 1;
 
@@ -55,18 +88,18 @@ export default function CategoryPage() {
   };
 
   const handleAddToCart = (product) => {
-  // img field add karo taaki CartDropdown me image dikhe
-  addToCart({ ...product, img: product.image }, getQty(product.id));
-  setAddedItems((prev) => ({ ...prev, [product.id]: true }));
-  setTimeout(() => {
-    setAddedItems((prev) => ({ ...prev, [product.id]: false }));
-  }, 1500);
-  showToast({
-    message: `${product.name} Add to cart Successfully!`,
-    type: "success",
-    img: product.image,
-  });
-};
+    // img field add karo taaki CartDropdown me image dikhe
+    addToCart({ ...product, img: product.image }, getQty(product.id));
+    setAddedItems((prev) => ({ ...prev, [product.id]: true }));
+    setTimeout(() => {
+      setAddedItems((prev) => ({ ...prev, [product.id]: false }));
+    }, 1500);
+    showToast({
+      message: `${product.name} Add to cart Successfully!`,
+      type: "success",
+      img: product.image,
+    });
+  };
 
   const handleWishlist = (product) => {
     toggleWishlist({ ...product, img: product.image });
@@ -97,9 +130,9 @@ export default function CategoryPage() {
 
   const resetFilter = () => {
     setMinPrice(0);
-    setMaxPrice(150);
+    setMaxPrice(500);
     setAppliedMin(0);
-    setAppliedMax(150);
+    setAppliedMax(500);
     setCheckedCategories([categoryName]);
     setCheckedStatus([]);
     setCheckedBrands([]);
@@ -144,7 +177,7 @@ export default function CategoryPage() {
               <input
                 type="range"
                 min="0"
-                max="150"
+                max="500"
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
                 className="catpage-range-slider"
@@ -227,7 +260,7 @@ export default function CategoryPage() {
                   className="catpage-card"
                   key={product.id}
                   // Card pe click karne se product detail page pe navigate hoga
-                  onClick={() => navigate(`/product/${categoryName}/${product.id}`)}
+                  onClick={() => navigate(`/product/${product.category}/${product.id}`)}
                   style={{ cursor: 'pointer' }}
                 >
                   <div className="catpage-img-wrap">

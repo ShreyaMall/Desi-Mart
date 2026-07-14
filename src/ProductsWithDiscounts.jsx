@@ -1,19 +1,9 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './ProductsWithDiscounts.css';
 import { useCart } from './CartContext';
 import { useToast } from './ToastContext';
-
-const featuredItems = [
-  { id: 1, name: 'Alpro Organic Flavored Fresh Juice', price: 15.0, img: '/real1.jpg' },
-  { id: 2, name: 'Alpro Organic Flavored Fresh Juice', price: 15.0, img: '/desi1.jpg' },
-];
-
-const products = [
-  { id: 1, name: 'Maska Chaska Crackers Crunchy & Tasty Snacks', size: '500g Pack', price: 29, original: 36, discount: 25, img: '/maska.jpg' },
-  { id: 2, name: 'Bourbon Biscuits Tea Time Ka Perfect Partner', size: '500g Pack', price: 50, original: 36, discount: 25, img: '/brown1.jpg' },
-  { id: 3, name: 'Amul Masti Dahi Fresh & Healthy Dahi', size: '500g Pack', price: 19, original: 36, discount: 25, img: '/bingo.jpg' },
-  { id: 4, name: 'Bingo Mad Angles Har Bite Mein Masti', size: '500g Pack', price: 90, original: 36, discount: 25, img: '/amul.jpg' },
-];
+import { fetchProductsBySection, formatPrice } from './api';
 
 function getTime() {
   const now = new Date();
@@ -27,6 +17,7 @@ function getTime() {
 }
 
 function ProductCard({ product }) {
+  const navigate = useNavigate();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const { addToCart } = useCart();
@@ -39,45 +30,58 @@ function ProductCard({ product }) {
     showToast({
       message: `${product.name} cart mein add ho gaya!`,
       type: "success",
-      img: product.img,
+      img: product.image,
     });
   };
 
   return (
-    <div className="pwd-product-card">
+    <div
+      className="pwd-product-card"
+      onClick={() => navigate(`/category/${product.category}`)}
+      style={{ cursor: 'pointer' }}
+    >
       <div className="pwd-product-img-block">
         <div className="pwd-badge">
-          <span>{product.discount}%</span>
-          <span>Off</span>
+          <span>{product.discount}</span>
         </div>
-        <img src={product.img} alt={product.name} className="pwd-product-img" />
+        <img src={product.image} alt={product.name} className="pwd-product-img" />
       </div>
+
       <div className="pwd-product-right">
         <p className="pwd-product-name">{product.name}</p>
-        <p className="pwd-product-size">{product.size}</p>
+        <p className="pwd-product-size">{product.weight}</p>
+
         <div className="pwd-price-row">
-          <span className="pwd-price">₹{product.price}.00</span>
-          <span className="pwd-original">₹{product.original}.00</span>
+          <span className="pwd-price">₹{formatPrice(product.price)}</span>
+          <span className="pwd-original">₹{formatPrice(product.old_price)}</span>
         </div>
-        <div className="pwd-actions">
+
+        <div className="pwd-actions" onClick={(e) => e.stopPropagation()}>
           <div className="pwd-qty">
             <span className="pwd-qty-number">{qty}</span>
             <div className="pwd-qty-arrows-box">
-              <button className="pwd-qty-btn" onClick={() => setQty(q => q - 1 < 1 ? 1 : q - 1)}>
+              <button
+                className="pwd-qty-btn"
+                onClick={(e) => { e.stopPropagation(); setQty(q => q - 1 < 1 ? 1 : q - 1); }}
+              >
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="6 9 12 15 18 9"/>
                 </svg>
               </button>
-              <button className="pwd-qty-btn" onClick={() => setQty(q => q + 1)}>
+              <button
+                className="pwd-qty-btn"
+                onClick={(e) => { e.stopPropagation(); setQty(q => q + 1); }}
+              >
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="18 15 12 9 6 15"/>
                 </svg>
               </button>
             </div>
           </div>
+
           <button
             className={`pwd-add-btn ${added ? 'added' : ''}`}
-            onClick={handleAddToCart}
+            onClick={(e) => { e.stopPropagation(); handleAddToCart(); }}
           >
             {added ? (
               <>
@@ -103,12 +107,32 @@ function ProductCard({ product }) {
 }
 
 export default function ProductsWithDiscounts() {
+  const navigate = useNavigate();
   const [time, setTime] = useState(getTime());
+  const [featuredItems, setFeaturedItems] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const t = setInterval(() => setTime(getTime()), 1000);
     return () => clearInterval(t);
   }, []);
+
+  useEffect(() => {
+    const loadData = async () => {
+      setLoading(true);
+      const [featured, discounted] = await Promise.all([
+        fetchProductsBySection('pwd-f'),
+        fetchProductsBySection('pwd-p'),
+      ]);
+      setFeaturedItems(featured);
+      setProducts(discounted);
+      setLoading(false);
+    };
+    loadData();
+  }, []);
+
+  if (loading) return <p style={{ textAlign: "center", padding: "40px" }}>Loading...</p>;
 
   return (
     <div className="pwd-section">
@@ -116,20 +140,27 @@ export default function ProductsWithDiscounts() {
         <h2 className="pwd-title">Products With Discounts</h2>
         <span className="pwd-time">{time}</span>
       </div>
+
       <div className="pwd-outer-box">
         <div className="pwd-grid">
           <div className="pwd-featured-col">
             {featuredItems.map(item => (
-              <div key={item.id} className="pwd-featured-card">
-                <img src={item.img} alt={item.name} className="pwd-featured-img" />
+              <div
+                key={item.id}
+                className="pwd-featured-card"
+                onClick={() => navigate(`/category/${item.category}`)}
+                style={{ cursor: 'pointer' }}
+              >
+                <img src={item.image} alt={item.name} className="pwd-featured-img" />
                 <div className="pwd-featured-overlay">
                   <p className="pwd-featured-name">{item.name}</p>
                   <p className="pwd-featured-only">Only</p>
-                  <p className="pwd-featured-price">₹{item.price.toFixed(2)}</p>
+                  <p className="pwd-featured-price">₹{formatPrice(item.price)}</p>
                 </div>
               </div>
             ))}
           </div>
+
           <div className="pwd-products-grid">
             {products.map(p => (
               <ProductCard key={p.id} product={p} />

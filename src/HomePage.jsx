@@ -94,7 +94,7 @@ function HomePage() {
       <LatestBlogPosts />
       <Footer />
 
-      {/* ✅ CartDrawer ab sahi se kaam karega */}
+      {/* CartDrawer ab sahi se kaam karega */}
       <CartDrawer isOpen={isCartOpen} onClose={closeCart} />
     </div>
   );

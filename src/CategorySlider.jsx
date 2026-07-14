@@ -7,22 +7,10 @@ import { useNavigate } from 'react-router-dom';
 // Programmatically kisi doosre route/page par navigate karne ke liye (button click jaisa, but JS se)
 
 import './CategorySlider.css';
+import { categories } from './data/Categorydata';
 // Styling file
 
-const categories = [
-  { name: 'Tata Sampann', slug: 'tata-sampann', img: '/1.jpg' },
-  { name: 'Aashirvaad', slug: 'aashirvaad', img: '/2.jpg' },
-  { name: 'Maggie', slug: 'maggie', img: '/3.jpg' },
-  { name: 'Amul Taaza', slug: 'amul-taaza', img: '/4.jpg' },
-  { name: 'Cold Drink', slug: 'cold-drink', img: '/15.jpg' },
-  { name: 'Daawat Rice', slug: 'daawat-rice', img: '/7.jpg' },
-  { name: 'Tea', slug: 'tea', img: '/8.jpg' },
-  { name: 'Masala', slug: 'masala', img: '/9.jpg' },
-  { name: 'Organic Vegetable', slug: 'organic-vegetable', img: '/10.jpg' },
-  { name: 'Shampoo', slug: 'shampoo', img: '/11.jpg' },
-  { name: 'Organic Fruits', slug: 'organic-fruits', img: '/12.jpg' },
-  { name: 'Non Veg', slug: 'non-veg', img: '/13.jpg' },
-];
+
 // Yeh static array hai jisme har category ka:
 // name -> UI par dikhne wala naam
 // slug -> URL-friendly naam (route ke liye)

@@ -4,6 +4,15 @@ import { useCart } from "./CartContext";
 
 function CartDropdown() {
   const navigate = useNavigate();
+  <button
+  className="cart-checkout-btn"
+  onClick={() => {
+    setIsOpen(false);
+    navigate("/checkout");
+  }}
+>
+  Proceed to Checkout
+</button>
 
   const {
     cartItems,

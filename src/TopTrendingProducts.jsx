@@ -1,15 +1,24 @@
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { fetchProductsBySection, formatPrice } from './api';
 import './TopTrendingProducts.css';
+
 function TopTrendingProducts() {
-  const trendingProducts = [
-    { name: "Pastine Mellin Filid", weight: "500g Pack", price: 36, oldPrice: 36, discount: "25% Off", image: "/07.jpg" },
-    { name: "Di Grano Tenero", weight: "500g Pack", price: 36, oldPrice: 36, discount: "25% Off", image: "/15.jpg" },
-    { name: "Mellin Grano Tenero", weight: "500g Pack", price: 36, oldPrice: 36, discount: "25% Off", image: "/oats.jpg" },
-    { name: "Grano Tenero", weight: "500g Pack", price: 36, oldPrice: 36, discount: "25% Off", image: "/flax.jpg" },
-    { name: "Jack Froot", weight: "500g Pack", price: 36, oldPrice: 36, discount: "25% Off", image: "/jack.jpg" },
-    { name: "Fresh Mango", weight: "500g Pack", price: 36, oldPrice: 36, discount: "25% Off", image: "/mango.jpg" },
-    { name: "Fresh Juice", weight: "500g Pack", price: 36, oldPrice: 36, discount: "25% Off", image: "/15.jpg" },
-    { name: "Pastine Mellin", weight: "500g Pack", price: 36, oldPrice: 36, discount: "25% Off", image: "mellin.jpg" },
-  ];
+  const navigate = useNavigate();
+  const [trendingProducts, setTrendingProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadData = async () => {
+      setLoading(true);
+      const data = await fetchProductsBySection('tp');
+      setTrendingProducts(data);
+      setLoading(false);
+    };
+    loadData();
+  }, []);
+
+  if (loading) return <p style={{ textAlign: "center", padding: "40px" }}>Loading...</p>;
 
   return (
     <div className="trending-section">
@@ -17,8 +26,13 @@ function TopTrendingProducts() {
 
       <div className="trending-box">
         <div className="trending-grid">
-          {trendingProducts.map((product, index) => (
-            <div className="trending-card" key={index}>
+          {trendingProducts.map((product) => (
+            <div
+              className="trending-card"
+              key={product.id}
+              onClick={() => navigate(`/product/${product.category}/${product.slug}`)}
+              style={{ cursor: 'pointer' }}
+            >
               <div className="trending-image-wrap">
                 <span className="trending-discount">{product.discount}</span>
                 <img src={product.image} alt={product.name} />
@@ -27,8 +41,9 @@ function TopTrendingProducts() {
                 <h4 className="trending-name">{product.name}</h4>
                 <p className="trending-weight">{product.weight}</p>
                 <div className="trending-price">
-                  <span className="trending-price-new">${product.price.toFixed(2)}</span>
-                  <span className="trending-price-old">${product.oldPrice.toFixed(2)}</span>
+                  {/* ✅ formatPrice use kiya */}
+                  <span className="trending-price-new">₹{formatPrice(product.price)}</span>
+                  <span className="trending-price-old">₹{formatPrice(product.old_price)}</span>
                 </div>
               </div>
             </div>
