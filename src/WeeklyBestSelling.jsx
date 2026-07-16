@@ -99,20 +99,35 @@ function WeeklyBestSelling() {
               <div className="product-image-wrap">
                 <span className="product-discount">{product.discount}</span>
                 <img src={product.image} alt={product.name} />
-                <div className="product-hover-actions">
-                  <button
-                    className="hover-icon-btn"
-                    title="Add to Wishlist"
-                    onClick={(e) => { e.stopPropagation(); handleWishlist(product); }}
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24"
-                      fill={isInWishlist(product.name) ? "#ff4444" : "none"}
-                      stroke={isInWishlist(product.name) ? "#ff4444" : "currentColor"}
-                      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                    </svg>
-                  </button>
-                </div>
+                <div className="product-hover-bar">
+  <button
+    title="Wishlist"
+    onClick={(e) => {
+      e.stopPropagation();
+      handleWishlist(product);
+    }}
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24"
+      fill={isInWishlist(product.name) ? "#fff" : "none"}
+      stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>
+  </button>
+  <button title="Compare" onClick={(e) => e.stopPropagation()}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 1l4 4-4 4"/>
+      <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+      <path d="M7 23l-4-4 4-4"/>
+      <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+    </svg>
+  </button>
+  <button title="Quick View" onClick={(e) => e.stopPropagation()}>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+</div>
               </div>
 
               <h4 className="product-name">{product.name}</h4>

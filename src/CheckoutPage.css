@@ -480,3 +480,34 @@
     font-size: 22px;
   }
 }
+
+/* ===== Spinner Animation (Place Order loading state) ===== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ===== API Error Message ===== */
+.order-api-error {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  color: #856404;
+  font-size: 14px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* ===== Order ID tag on success page ===== */
+.order-id-tag {
+  background: #eaf5e1;
+  border: 1px solid #7ec84a;
+  border-radius: 6px;
+  padding: 6px 14px;
+  color: #3a7a10;
+  font-size: 14px;
+  margin-bottom: 10px;
+  display: inline-block;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}

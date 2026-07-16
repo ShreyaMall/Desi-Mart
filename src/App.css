@@ -955,10 +955,7 @@ a {
   color: #555;
 }
 
-.qty-btn:hover {
-  background: #5a9c2f;
-  color: #fff;
-}
+
 
 .add-btn {
   flex: 1;
@@ -973,13 +970,52 @@ a {
   transition: background 0.2s;
 }
 
-.add-btn:hover {
-  background: #4f8a29;
+.product-img-wrap img {
+  max-height: 180px;
+  max-width: 100%;
+  object-fit: contain;
 }
 
-.add-btn.added {
-  background: #1f2e1a;
+/* Green hover bar */
+.product-hover-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #5a9c2f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px 0;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
+
+.product-card:hover .product-hover-bar {
+  opacity: 1;
+  transform: translateY(0%);
+}
+
+.product-hover-bar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: transform 0.2s;
+}
+
+.product-hover-bar button:hover {
+  transform: scale(1.2);
+}
+
+
 
 /* Responsive */
 @media (max-width: 1024px) {

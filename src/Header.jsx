@@ -8,6 +8,16 @@ function Header() {
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [expandedCategory, setExpandedCategory] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  // searchQuery — search input ka current text
+
+  // handleSearch — search submit karne par call hoga
+  // Category page pe jaate hain with ?search param so backend filter kar sake
+  const handleSearch = () => {
+    const q = searchQuery.trim();
+    if (!q) return; // Khali search mat karo
+    navigate(`/search?q=${encodeURIComponent(q)}`);
+  };
 
   const categories = [
     {
@@ -219,8 +229,18 @@ function Header() {
               ))}
             </ul>
           </div>
-          <input type="text" className="search-input" placeholder="Search for products, categories or brands" />
-          <button className="search-btn">
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Search for products, categories or brands"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => {
+              // Enter press karne par bhi search ho
+              if (e.key === "Enter") handleSearch();
+            }}
+          />
+          <button className="search-btn" onClick={handleSearch}>
             Search
             <svg className="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8"/>

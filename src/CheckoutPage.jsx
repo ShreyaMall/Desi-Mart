@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { placeOrder } from "./api";
 // useState — component ke andar changeable data store karne ke liye
 // form fields, payment method, errors, order status — sab yahan store honge
 
@@ -62,6 +63,16 @@ export default function CheckoutPage() {
   // true  = success page dikhao (order place hone ke baad)
   const [orderPlaced, setOrderPlaced] = useState(false);
 
+  // ── API States ──
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  // isSubmitting → true jab API call chal rahi ho (button disable + spinner)
+
+  const [apiError, setApiError] = useState("");
+  // apiError → agar order submit fail ho to error message yahan store hoga
+
+  const [orderId, setOrderId] = useState(null);
+  // orderId → Laravel se mila order ID, success page pe dikhayenge
+
   // ── handleChange ──
   // Har input field ka onChange handler — ek hi function sab ke liye
   const handleChange = (e) => {
@@ -101,7 +112,8 @@ export default function CheckoutPage() {
 
   // ── handlePlaceOrder ──
   // "Place Order" button click pe yeh function chalta hai
-  const handlePlaceOrder = () => {
+  // Ab yeh async hai kyunki Laravel API call karna hai
+  const handlePlaceOrder = async () => {
 
     const newErrors = validate();
     // Pehle validate karo — saare fields check karo
@@ -115,12 +127,60 @@ export default function CheckoutPage() {
       // Function yahan rok do — order place mat karo
     }
 
-    // Yahan tak aa gaye matlab sab fields valid hain
-    clearCart();
-    // ✅ Cart khali karo — order place hone ke baad items cart mein nahi rehne chahiye
+    // Sab fields valid hain — ab Laravel ko order bhejo
+    setIsSubmitting(true);
+    setApiError("");
+    // Loading state on, error clear karo
 
-    setOrderPlaced(true);
-    // Success page dikhao
+    // Order ka data taiyaar karo jo Laravel ko bhejna hai
+    const orderPayload = {
+      customer: {
+        fullName: form.fullName,
+        email: form.email,
+        phone: form.phone,
+        address1: form.address1,
+        address2: form.address2,
+        city: form.city,
+        state: form.state,
+        pincode: form.pincode,
+        country: form.country,
+      },
+      items: cartItems.map((item) => ({
+        name: item.name,
+        price: item.price,
+        qty: item.qty,
+        image: item.img || item.image || "",
+      })),
+      paymentMethod,
+      subtotal: cartTotal,
+      deliveryCharge,
+      totalAmount,
+    };
+
+    try {
+      // Laravel ko POST /api/orders bhejo
+      const response = await placeOrder(orderPayload);
+      // response = { success: true, order_id: 123, message: "..." }
+
+      // Order save ho gaya!
+      setOrderId(response?.order_id || null);
+      // Laravel ne order ID diya toh store karo
+
+      clearCart();
+      // ✅ Cart khali karo — order place hone ke baad
+
+      setOrderPlaced(true);
+      // Success page dikhao
+    } catch (error) {
+      // API fail ho gayi — user ko batao
+      setApiError(
+        error.message || "Order submit nahi ho saka. Dobara try karein."
+      );
+      console.error("Order placement failed:", error);
+    } finally {
+      setIsSubmitting(false);
+      // Loading state off — chahe success ho ya failure
+    }
   };
 
   // ── Delivery Charge ──
@@ -144,6 +204,11 @@ export default function CheckoutPage() {
 
           {/* Green checkmark icon */}
           <div className="order-success-icon">✓</div>
+
+          {/* Laravel se aaya Order ID dikhao */}
+          {orderId && (
+            <p className="order-id-tag">Order ID: <strong>#{orderId}</strong></p>
+          )}
 
           <h2>Order Placed Successfully!</h2>
 
@@ -554,14 +619,39 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
+                {/* API Error Message — agar order submit fail ho */}
+                {apiError && (
+                  <p className="order-api-error">
+                    ⚠️ {apiError}
+                  </p>
+                )}
+
                 {/* Place Order Button */}
-                <button className="place-order-btn" onClick={handlePlaceOrder}>
-                  {/* Click → validate → clearCart → success page */}
-                  Place Order
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"/>
-                    <polyline points="12 5 19 12 12 19"/>
-                  </svg>
+                <button
+                  className="place-order-btn"
+                  onClick={handlePlaceOrder}
+                  disabled={isSubmitting}
+                  style={{ opacity: isSubmitting ? 0.7 : 1, cursor: isSubmitting ? "not-allowed" : "pointer" }}
+                >
+                  {isSubmitting ? (
+                    // Submitting state — spinner dikhao
+                    <>
+                      Placing Order...
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ animation: "spin 1s linear infinite" }}>
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a10 10 0 0 1 10 10"/>
+                      </svg>
+                    </>
+                  ) : (
+                    // Normal state
+                    <>
+                      Place Order
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                      </svg>
+                    </>
+                  )}
                 </button>
 
                 {/* Secure Checkout Badge */}

@@ -153,13 +153,26 @@ export default function FeaturedGrocery() {
               <div className="fg-img-wrap">
                 <img src={p.image} alt={p.name} />
                 <div className="fg-hover-bar">
-                  <button title="Wishlist" onClick={(e) => { e.stopPropagation(); handleWishlist(p); }}>
-                    <svg width="20" height="20" viewBox="0 0 24 24"
-                      fill={isInWishlist(p.name) ? "#ff4444" : "none"}
-                      stroke={isInWishlist(p.name) ? "#ff4444" : "#fff"}
-                      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                    </svg>
+  <button title="Wishlist" onClick={() => toggleWishlist(p)}>
+    <svg width="20" height="20" viewBox="0 0 24 24"
+      fill={isInWishlist(p.name) ? "#fff" : "none"}
+      stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>
+  </button>
+  <button title="Compare">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17 1l4 4-4 4"/>
+      <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+      <path d="M7 23l-4-4 4-4"/>
+      <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+    </svg>
+  </button>
+  <button title="Quick View">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
                   </button>
                 </div>
               </div>

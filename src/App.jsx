@@ -5,6 +5,7 @@ import CategoryPage from "./CategoryPage";
 import ProductDetailPage from "./ProductDetailPage";
 import CategorySliderPage from "./CategorySliderPage";
 import CheckoutPage from "./CheckoutPage";
+import SearchPage from "./SearchPage";
 
 function App() {
   return (
@@ -12,9 +13,11 @@ function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/category/:categoryName" element={<CategoryPage />} />
       <Route path="/category-slider/:categoryName" element={<CategoryPage />} />
-      {/* Ye route add karo */}
+      {/* Product Detail Page */}
       <Route path="/product/:categoryName/:productId" element={<ProductDetailPage />} />
       <Route path="/checkout" element={<CheckoutPage />} />
+      {/* Search Results Page */}
+      <Route path="/search" element={<SearchPage />} />
     </Routes>
   );
 }
